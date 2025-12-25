@@ -1,0 +1,18 @@
+
+data = [
+    ['Sunny', 'Hot', 'High', 'Weak', 'No'],
+    ['Sunny', 'Hot', 'High', 'Strong', 'No'],
+    ['Overcast', 'Hot', 'High', 'Weak', 'Yes'],
+    ['Rain', 'Mild', 'High', 'Weak', 'Yes']
+]
+
+rules = []
+
+for row in data:
+    if row[-1] == 'Yes':
+        rule = row[:-1]   
+        rules.append(rule)
+
+print("Learned Rules:")
+for r in rules:
+    print("IF", r, "THEN Yes")

@@ -1,0 +1,32 @@
+import numpy as np
+
+grid = np.zeros((3, 3))
+
+Q = np.zeros((9, 4))
+
+def next_state(state, action):
+    row, col = divmod(state, 3)
+
+    if action == 0 and row > 0:     
+        row -= 1
+    elif action == 1 and row < 2: 
+        row += 1
+    elif action == 2 and col > 0:  
+        col -= 1
+    elif action == 3 and col < 2:  
+        col += 1
+
+    return row * 3 + col
+
+for _ in range(200):
+    s = 0  
+    while s != 8: 
+        a = np.random.randint(4)  
+        ns = next_state(s, a)
+
+        reward = 1 if ns == 8 else -0.01
+
+        Q[s, a] += 0.1 * (reward + 0.9 * np.max(Q[ns]) - Q[s, a])
+        s = ns
+
+print("Optimized Q-Values:\n", Q)

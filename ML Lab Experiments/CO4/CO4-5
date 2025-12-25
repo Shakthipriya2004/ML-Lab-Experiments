@@ -1,0 +1,25 @@
+import numpy as np
+
+cases = {
+    'Case1': np.array([1, 1]),
+    'Case2': np.array([2, 2]),
+    'Case3': np.array([5, 5])
+}
+
+solutions = {
+    'Case1': 'Low',
+    'Case2': 'Medium',
+    'Case3': 'High'
+}
+
+query = np.array([2, 1])
+
+def similarity(a, b):
+    return 1 / (1 + np.linalg.norm(a - b))
+
+scores = {c: similarity(v, query) for c, v in cases.items()}
+
+best_case = max(scores, key=scores.get)
+
+print("Retrieved Case:", best_case)
+print("Predicted Solution:", solutions[best_case])

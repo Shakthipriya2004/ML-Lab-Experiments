@@ -1,0 +1,9 @@
+def is_safe(temp, fuel):
+    return temp < 100 and fuel > 50
+
+example = {'temp': 80, 'fuel': 60}
+
+if is_safe(example['temp'], example['fuel']):
+    rule = "IF temperature < 100 AND fuel > 50 THEN SAFE"
+
+print("Learned Rule:", rule)

@@ -1,0 +1,18 @@
+import numpy as np
+from collections import Counter
+X_train = np.array([[1, 2], [2, 3], [3, 3], [6, 5], [7, 7]])
+y_train = np.array(['A', 'A', 'A', 'B', 'B'])
+X_test = np.array([3, 4])
+K = 3
+def euclidean(a, b):
+    return np.sqrt(np.sum((a - b) ** 2))
+distances = []
+for i in range(len(X_train)):
+    dist = euclidean(X_train[i], X_test)
+    distances.append((dist, y_train[i]))
+distances.sort(key=lambda x: x[0])
+neighbors = distances[:K]
+labels = [n[1] for n in neighbors]
+prediction = Counter(labels).most_common(1)[0][0]
+
+print("Predicted Class:", prediction)

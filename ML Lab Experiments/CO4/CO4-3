@@ -1,0 +1,17 @@
+import numpy as np
+X = np.array([1, 2, 3, 4, 5])
+y = np.array([1.2, 1.9, 3.0, 3.9, 5.1])
+
+x0 = 3
+tau = 0.5
+
+weights = np.exp(- (X - x0)**2 / (2 * tau**2))
+
+X_bias = np.c_[np.ones(len(X)), X]
+
+W = np.diag(weights)
+theta = np.linalg.inv(X_bias.T @ W @ X_bias) @ X_bias.T @ W @ y
+
+prediction = theta[0] + theta[1] * x0
+
+print("Predicted Value:", prediction)
